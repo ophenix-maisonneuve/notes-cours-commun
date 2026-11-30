@@ -16,8 +16,8 @@ Modes utilisés dans SSH : aes128-ctr, aes192-ctr, aes256-ctr et aes128-gcm, aes
 - Les modes CTR (Counter) offrent un chiffrement par flux rapide et sécurisé. 
 - Les modes GCM (Galois/Counter Mode) combinent chiffrement et authentification, réduisant le risque d’attaques par modification. 
 
-**Avantages** : Très sécurisé, largement supporté, accélération matérielle disponible sur la plupart des CPU. 
-**Inconvénients** : Peut être plus lent sur des systèmes sans support matériel. 
+- **Avantages** : Très sécurisé, largement supporté, accélération matérielle disponible sur la plupart des CPU. 
+- **Inconvénients** : Peut être plus lent sur des systèmes sans support matériel. 
 
 ### ChaCha20-Poly1305 
 
@@ -27,8 +27,8 @@ Modes utilisés dans SSH : aes128-ctr, aes192-ctr, aes256-ctr et aes128-gcm, aes
 - Combine ChaCha20 (chiffrement par flux) et Poly1305 (authentification).
 - Résistant aux attaques par minutage (timing), idéal pour les systèmes sans AES-NI. 
 
-**Avantages** : Rapide sur CPU sans accélération AES, sécurité élevée. 
-**Inconvénients** : Moins répandu que AES, mais recommandé par OpenSSH pour certaines plateformes. 
+- **Avantages** : Rapide sur CPU sans accélération AES, sécurité élevée. 
+- **Inconvénients** : Moins répandu que AES, mais recommandé par OpenSSH pour certaines plateformes. 
 
 ### Autres algorithmes 
 Les algorithmes suivants étaient utilisés dans le passé, mais ont pour la plupart été désactivés par défaut dans les versions récentes de SSH. 
@@ -36,27 +36,29 @@ Les algorithmes suivants étaient utilisés dans le passé, mais ont pour la plu
 #### 3DES (Triple DES) 
 
 **Caractéristiques** 
+
 Ancien algorithme basé sur DES, appliqué trois fois pour renforcer la sécurité. 
 
-**Mode utilisé** : 3des-cbc. 
-**Avantages** : Historiquement fiable. 
-**Inconvénients** : Obsolète, lent, vulnérable à certaines attaques (mode CBC), désactivé par défaut dans les versions récentes d’OpenSSH. 
+- **Mode utilisé** : 3des-cbc. 
+- **Avantages** : Historiquement fiable. 
+- **Inconvénients** : Obsolète, lent, vulnérable à certaines attaques (mode CBC), désactivé par défaut dans les versions récentes d’OpenSSH. 
 
 #### Blowfish et CAST128 
 
 **Caractéristiques** 
+
 Algorithmes plus anciens, utilisés dans les premières versions de SSH. 
 
-**Modes utilisés** : blowfish-cbc, cast128-cbc. 
-**Avantages** : Simples et rapides à l’époque. 
-**Inconvénients** : Désuets, moins sécurisés que AES ou ChaCha20, mode CBC vulnérable. 
+- **Modes utilisés** : blowfish-cbc, cast128-cbc.
+- **Avantages** : Simples et rapides à l’époque. 
+- **Inconvénients** : Désuets, moins sécurisés que AES ou ChaCha20, mode CBC vulnérable. 
 
 #### RC4 
 
 **Caractéristiques** 
 Algorithme par flux très rapide. 
 
-**Inconvénients** : Considéré comme non sécurisé aujourd’hui, retiré des configurations modernes. 
+- **Inconvénients** : Considéré comme non sécurisé aujourd’hui, retiré des configurations modernes. 
  
 
 En résumé, pour chiffrer les communications, les versions récentes d’OpenSSH privilégient : 
@@ -70,7 +72,8 @@ Les anciens algorithmes (3DES, Blowfish, RC4) sont dépréciés et ne devraient 
 
 Après la phase de chiffrement, SSH doit garantir que les données transmises n’ont pas été modifiées en cours de route. Pour cela, chaque paquet SSH inclut un code d’authentification de message (Message Authentication Code ou MAC) calculé avec une clé secrète et une fonction de hachage. Ce MAC assure : 
 
-**Intégrité** : détecter toute modification des données. 
+**Intégrité** : détecter toute modification des données.
+
 **Authentification** : confirmer que le message provient bien de la partie légitime (car seul le client et le serveur connaissent la clé). 
 
 Les algorithmes MAC généralement utilisés dans SSH sont : 
@@ -79,17 +82,21 @@ Les algorithmes MAC généralement utilisés dans SSH sont :
 Basé sur SHA-256 ou SHA-512 pour assurer l’intégrité via un condensé (hash) 
 
 **Variantes** : hmac-sha2-256, hmac-sha2-512. 
-**Avantages** : Très sécurisé, recommandé. 
+
+**Avantages** : Très sécurisé, recommandé.
+
 **Statut** : Standard actuel. 
 
 ### UMAC-64 et UMAC-128  
 Algorithmes MAC basés sur des fonctions universelles de hachage. Plus rapides que HMAC sur certaines plateformes. 
+
 **Statut** : Moins répandus. 
 
 ### Poly1305  
 Utilisé en combinaison avec ChaCha20 (chacha20-poly1305). Fournit chiffrement et authentification en une seule opération. 
 
 **Avantages** : Très performant et sécurisé. 
+
 **Statut** : Alternative populaire à HMAC. 
 
 En résumé, SSH utilise principalement l’un des 3 algorithmes d’authentification de messages (MAC) suivants: 
