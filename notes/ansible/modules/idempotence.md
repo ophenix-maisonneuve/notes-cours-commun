@@ -10,4 +10,4 @@ Les modules suivants sont les exemples les plus courants de modules qui ne sont 
 - [ansible.builtin.shell](./shell.md)
 - ansible.builtin.raw
 
-Il est donc généralement recommandé d'utiliser ces modules en **dernier recours**, si aucun module **plus spécifique** pouvant accomplir la tâche n'a été trouvé. 
+Il est donc généralement recommandé d'utiliser ces modules en **dernier recours**, si aucun module **plus spécifique** pouvant accomplir la tâche n'a été trouvé. 

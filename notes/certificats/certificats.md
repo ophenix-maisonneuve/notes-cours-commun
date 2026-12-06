@@ -15,7 +15,7 @@ Il contient généralement :
 ## Types de certificats
 Il existe plusieurs types de certificats numériques, dont les plus connus sont:
 
-- **X.509** : certificats permettant d'associer **une clé publique** à une **entité** en se basant sur la norme **X.509**.
+- **X.509** : certificats permettant d'associer **une clé publique** à une **entité** en se basant sur la norme **X.509**.
 - **PGP** : certificats basés sur le modèle à **clé asymétrique**, souvent utilisé pour assurer la **sécurité de communications** ou de **fichiers**.
 - **S/MIME** : certificats utilisés pour sécuriser les **courriels**. Bien que la spécification S/MIME permette l'utilisation de différents types de certificats, la majorité des implémentations utilisent en fait des certificats **X.509**.
 
