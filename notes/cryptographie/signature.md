@@ -37,6 +37,7 @@ Une signature peut être créée avec l'outil **OpenSSL**.
 
 ### 1. Générer une paire de clés
 Générer une clé privée (synopsis) : `openssl genpkey -algorithm <rsa|ec> -out <nom de la clé> -pkeyopt <options de génération de clé>`
+
 Générer la clé publique (synopsis) : `openssl rsa -pubout -in <clé privée> -out <nom de la clé publique>` 
 
 Exemple:
