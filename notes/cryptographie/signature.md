@@ -36,17 +36,30 @@ Les courbes elliptiques (ECC) sont généralement plus performantes pour une sé
 Une signature peut être créée avec l'outil **OpenSSL**.
 
 ### 1. Générer une paire de clés
+Générer une clé privée (synopsis) : `openssl genpkey -algorithm <rsa|ec> -out <nom de la clé> -pkeyopt <options de génération de clé>`
+Générer la clé publique (synopsis) : `openssl rsa -pubout -in <clé privée> -out <nom de la clé publique>` 
+
+Exemple:
+
 ```bash
 openssl genpkey -algorithm rsa -out cle_privee.pem -pkeyopt rsa_keygen_bits:4096
 openssl rsa -pubout -in cle_privee.pem -out cle_publique.pem
 ```
 
 ### 2. Signer un fichier
+Synopsis : `openssl dgst <algorithme choisi> -sign <clé privée> -out <nom du fichier de signature> <fichier à signer>`
+
+Exemple:
+
 ```bash
 openssl dgst -sha256 -sign cle_privee.pem -out signature.bin document.pdf
 ```
 
 ### 3. Vérifier une signature
+Synopsis : `openssl dgst <algorithme> -verify <clé publique> -signature <fichier de signature>`
+
+Exemple :
+
 ```bash
 openssl dgst -sha256 -verify cle_publique.pem -signature signature.bin document.pdf
 ```
