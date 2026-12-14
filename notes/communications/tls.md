@@ -32,7 +32,9 @@ Ce processus garantit que seul le client et le serveur peuvent comprendre les do
 > Pour tout protocole utilisant un chiffrement symétrique, l'une des difficultés majeures consiste à permettre aux interlocuteurs de générer la même clé tout en empêchant un tiers non-autorisé d'intercepter ou de générer la même clé. La méthode de Diffie-Hellman ainsi que ses variantes est la méthode la plus utilisée. En utilisant des mises en puissance en modulo ou des courbes elliptiques, cette méthode permet à deux interlocuteurs d'échanger des informations sur un réseau public et de construire une clé parfaitement secrète à partir de ces informations. 
 >
 >Conceptuellement, cette méthode peut être représentée par l'analogie des mélanges de couleurs suivante:
+>
 > ![Diffie-Hellman](../assets/images/diffiehellman.svg){: height="400"} 
+
 *Image tirée de Wikipedia*
 
 ---
