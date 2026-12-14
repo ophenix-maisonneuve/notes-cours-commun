@@ -1,6 +1,6 @@
 # HTTPS
 
-**HTTPS (HyperText Transfer Protocol Secure)** est la version sécurisée du protocole HTTP. Contrairement à HTTP, qui transmet les données en clair, HTTPS encapsule le trafic dans une connexion **TLS**, garantissant la confidentialité, l'intégrité et l'authenticité des échanges.
+**HTTPS (*HyperText Transfer Protocol Secure*)** est la version sécurisée du protocole HTTP. Contrairement à HTTP, qui transmet les données en clair, HTTPS encapsule le trafic dans une connexion **TLS**, garantissant la confidentialité, l'intégrité et l'authenticité des échanges.
 
 ---
 
@@ -10,7 +10,7 @@ Sans protection, les données circulant via HTTP peuvent être interceptées, lu
 - **l’intégrité** assurée par des fonctions de hachage et des MAC (*message authentication code*)
 - **l’authentification** garantie par un certificat X.509 présenté par le serveur.
 
-HTTPS est aujourd’hui indispensable pour tout service web manipulant des données sensibles ou personnelles.
+HTTPS est aujourd’hui indispensable pour tout service web manipulant des données sensibles ou personnelles. De plus en plus de services refusent carrément de fonctionner sans une connexion sécurisée avec HTTPS.
 
 ---
 
@@ -34,10 +34,10 @@ Le port standard de HTTPS est **443**.
 Lors de l'établissement de la connexion :
 1. le serveur envoie son certificat X.509
 2. le client vérifie sa validité (dates, signature, chaîne de confiance)
-3. le client vérifie la correspondance du domaine (SAN ou CN)
+3. le client vérifie la correspondance du domaine (généralement SAN et parfois CN, selon le client)
 4. une clé de session est négociée pour chiffrer la communication.
 
-Si le certificat est invalide, expiré ou auto‑signé, le navigateur émet une alerte.
+Si le certificat est invalide, expiré ou auto‑signé, le navigateur émet une alerte. Il revient alors à l'utilisateur de décider s'il accepte la connexion malgré un certificat jugé non-sécuritaire.
 
 ---
 

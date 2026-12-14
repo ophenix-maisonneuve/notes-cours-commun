@@ -18,13 +18,21 @@ Ces trois piliers assurent une communication fiable sur un réseau non sécuris�
 ## Fonctionnement général du handshake TLS
 Le **handshake TLS** est la séquence d’échanges permettant d’établir un canal sécurisé. Lors de ce processus :
 
-1. **Le client contacte le serveur** et propose une liste d’algorithmes (cipher suites).
+1. **Le client contacte le serveur** et propose une liste d’algorithmes (*cipher suites*).
 2. **Le serveur choisit une suite cryptographique** et envoie son **certificat X.509**.
 3. **Le client vérifie le certificat** (validité, chaîne de confiance, SAN, etc.).
-4. **Un secret partagé** est négocié, généralement via RSA (TLS 1.2 et antérieur seulement), Diffie‑Hellman ou ECDHE.
+4. **Un secret partagé** est négocié, généralement via RSA (TLS 1.2 et antérieur seulement), Diffie‑Hellman ou ECDHE (requis à partir de TLS 1.3).
 5. Les deux parties **dérivent une clé symétrique** et **passent en communication chiffrée** à l’aide de cette clé.
 
 Ce processus garantit que seul le client et le serveur peuvent comprendre les données échangées.
+
+{: .highlight-title}
+> Méthode de Diffie-Hellman
+>
+> Pour tout protocole utilisant un chiffrement symétrique, l'une des difficultés majeures consiste à permettre aux interlocuteurs de générer la même clé tout en empêchant un tiers non-autorisé d'intercepter ou de générer la même clé. La méthode de Diffie-Hellman ainsi que ses variantes est la méthode la plus utilisée. En utilisant des mises en puissance en modulo ou des courbes elliptiques, cette méthode permet à deux interlocuteurs d'échanger des informations sur un réseau public et de construire une clé parfaitement secrète à partir de ces informations. 
+>
+>Conceptuellement, cette méthode peut être représentée par l'analogie des mélanges de couleurs suivante:
+> ![Diffie-Hellman](../assets/images/diffiehellman.png){: heithg="400"} 
 
 ---
 
